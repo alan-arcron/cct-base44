@@ -1,0 +1,38 @@
+{
+  "name": "JobsiteResearchImage",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Reference to the Project"
+    },
+    "organization_id": {
+      "type": "string"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "Uploaded image URL"
+    },
+    "file_name": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "string",
+      "description": "Optional note or caption"
+    },
+    "source_group": {
+      "type": "string",
+      "description": "Which research group uploaded this (group1, group2)"
+    },
+    "uploaded_by_name": {
+      "type": "string"
+    },
+    "uploaded_by_email": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_id",
+    "file_url"
+  ]
+}

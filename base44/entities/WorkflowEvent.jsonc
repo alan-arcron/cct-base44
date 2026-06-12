@@ -1,0 +1,75 @@
+{
+  "name": "WorkflowEvent",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Reference to the Project"
+    },
+    "organization_id": {
+      "type": "string"
+    },
+    "from_status": {
+      "type": "string",
+      "description": "Previous workflow status"
+    },
+    "to_status": {
+      "type": "string",
+      "description": "New workflow status"
+    },
+    "triggered_by_email": {
+      "type": "string"
+    },
+    "triggered_by_name": {
+      "type": "string"
+    },
+    "review_tag": {
+      "type": "string",
+      "enum": [
+        "escalation",
+        "compliance_review",
+        "client_review_request"
+      ],
+      "description": "Tag for pending_crm_review items \u2014 distinguishes review type"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Reason or note provided at transition"
+    },
+    "recording_type": {
+      "type": "string",
+      "enum": [
+        "mail_to_county",
+        "simplifile",
+        "efile",
+        "in_person"
+      ],
+      "description": "Recording submission method (submitted_for_recording stage)"
+    },
+    "previous_assignee_email": {
+      "type": "string",
+      "description": "Who owned the file before this transition"
+    },
+    "new_assignee_email": {
+      "type": "string",
+      "description": "Who was assigned after this transition"
+    },
+    "document_number": {
+      "type": "string",
+      "description": "Recording document number (recording_complete stage)"
+    },
+    "recording_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "recording_fees": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_id",
+    "from_status",
+    "to_status",
+    "triggered_by_email"
+  ]
+}

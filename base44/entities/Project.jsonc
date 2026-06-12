@@ -1,0 +1,281 @@
+{
+  "name": "Project",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Project name"
+    },
+    "job_number": {
+      "type": "string",
+      "description": "System-generated sequential job number (e.g. LG-0001). Never editable by users."
+    },
+    "client_job_number": {
+      "type": "string",
+      "description": "Client's own job/reference number for their internal tracking. Editable by the client."
+    },
+    "client_prefix": {
+      "type": "string",
+      "description": "Permanent client prefix used for job number generation."
+    },
+    "organization_id": {
+      "type": "string",
+      "description": "Client Organization ID - REQUIRED for all projects"
+    },
+    "subsidiary_id": {
+      "type": "string",
+      "description": "Optional subsidiary/division ID. If null, project belongs to the parent organization directly."
+    },
+    "project_type": {
+      "type": "string",
+      "enum": [
+        "private",
+        "public",
+        "dot",
+        "federal",
+        "residential"
+      ],
+      "default": "private",
+      "description": "Type of project \u2014 determines which compliance rules and documents apply (public/DOT/Federal trigger bond/public pathways)."
+    },
+    "address": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "zip": {
+      "type": "string"
+    },
+    "parcel_numbers": {
+      "type": "string"
+    },
+    "county": {
+      "type": "string"
+    },
+    "county_recorder_id": {
+      "type": "string"
+    },
+    "legal_description": {
+      "type": "string"
+    },
+    "noc_recording_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "noc_recording_info": {
+      "type": "string"
+    },
+    "research_noc_status": {
+      "type": "string",
+      "enum": [
+        "found",
+        "not_found",
+        "not_applicable",
+        ""
+      ],
+      "description": "NOC check result set by researcher"
+    },
+    "research_verifications": {
+      "type": "string",
+      "description": "JSON string \u2014 Set of item keys the researcher has explicitly verified"
+    },
+    "contract_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_furnishing_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "future",
+        "active",
+        "on_hold",
+        "completed",
+        "cancelled"
+      ],
+      "default": "active"
+    },
+    "workflow_status": {
+      "type": "string",
+      "enum": [
+        "in_research",
+        "pending_crm_review",
+        "client_document_creation",
+        "ready_to_mail",
+        "in_compliance",
+        "pending_client_review",
+        "compliance_post_signature",
+        "submitted_for_recording",
+        "recording_complete",
+        "completed"
+      ],
+      "default": "in_research",
+      "description": "Current lifecycle stage."
+    },
+    "crm_review_tag": {
+      "type": "string",
+      "enum": [
+        "escalation",
+        "compliance_review",
+        "client_review_request",
+        "document_assignment"
+      ],
+      "description": "Tag applied when workflow_status = pending_crm_review"
+    },
+    "crm_review_reason": {
+      "type": "string"
+    },
+    "pre_review_status": {
+      "type": "string"
+    },
+    "pre_review_assignee": {
+      "type": "string"
+    },
+    "assigned_researcher": {
+      "type": "string"
+    },
+    "assigned_researcher_name": {
+      "type": "string"
+    },
+    "assigned_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assigned_crm_email": {
+      "type": "string",
+      "description": "Email of the CRM user assigned to this project. Used for CRM-scoped visibility."
+    },
+    "assigned_crm_name": {
+      "type": "string",
+      "description": "Display name of the assigned CRM user."
+    },
+    "assigned_compliance_email": {
+      "type": "string"
+    },
+    "assigned_compliance_name": {
+      "type": "string"
+    },
+    "recording_method": {
+      "type": "string",
+      "enum": [
+        "mail_to_county",
+        "simplifile",
+        "efile",
+        "in_person"
+      ]
+    },
+    "recording_document_number": {
+      "type": "string"
+    },
+    "recording_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "recording_fees_final": {
+      "type": "string"
+    },
+    "total_contract_value": {
+      "type": "number"
+    },
+    "balance_due": {
+      "type": "number"
+    },
+    "payments_received": {
+      "type": "number"
+    },
+    "retainage": {
+      "type": "number"
+    },
+    "change_orders": {
+      "type": "number"
+    },
+    "description": {
+      "type": "string"
+    },
+    "labor_and_materials": {
+      "type": "string"
+    },
+    "credit_terms": {
+      "type": "string"
+    },
+    "surety_name": {
+      "type": "string"
+    },
+    "surety_address": {
+      "type": "string"
+    },
+    "surety_email": {
+      "type": "string"
+    },
+    "surety_phone": {
+      "type": "string"
+    },
+    "bond_number": {
+      "type": "string"
+    },
+    "bond_copy_url": {
+      "type": "string",
+      "description": "URL of the uploaded bond/surety document copy. Required before bond info can be verified."
+    },
+    "foia_submitted_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date FOIA request was submitted for bond/surety information."
+    },
+    "bond_info_waived": {
+      "type": "boolean",
+      "default": false,
+      "description": "If true, bond/surety info requirement has been waived for this project."
+    },
+    "bond_info_status": {
+      "type": "string",
+      "enum": [
+        "not_required",
+        "foia_requested",
+        "deferred",
+        "provided",
+        "verified"
+      ],
+      "default": "not_required",
+      "description": "Tracks the status of bond/surety information collection for public/DOT/Federal projects."
+    },
+    "bond_info_source": {
+      "type": "string",
+      "enum": [
+        "client_provided",
+        "research_found",
+        "foia_requested",
+        "foia_response",
+        "not_provided"
+      ],
+      "description": "How the bond/surety information was obtained."
+    },
+    "bond_verification_status": {
+      "type": "string",
+      "enum": [
+        "not_required",
+        "pending_research",
+        "verified",
+        "rejected"
+      ],
+      "default": "not_required",
+      "description": "Research team verification status of the bond/surety information."
+    }
+  },
+  "required": [
+    "name",
+    "state",
+    "organization_id"
+  ]
+}

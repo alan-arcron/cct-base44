@@ -1,0 +1,100 @@
+{
+  "name": "BillingCharge",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string",
+      "description": "Client organization ID"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "document_id": {
+      "type": "string",
+      "description": "Related document if applicable"
+    },
+    "billing_product_id": {
+      "type": "string",
+      "description": "BillingProduct ID"
+    },
+    "product_name": {
+      "type": "string",
+      "description": "Snapshot of product name at time of charge"
+    },
+    "product_code": {
+      "type": "string",
+      "description": "Snapshot of product code at time of charge"
+    },
+    "unit_price": {
+      "type": "number",
+      "description": "Price per unit at time of charge (after client overrides)"
+    },
+    "quantity": {
+      "type": "number",
+      "default": 1
+    },
+    "subtotal": {
+      "type": "number",
+      "description": "unit_price * quantity"
+    },
+    "discount_percent": {
+      "type": "number",
+      "default": 0
+    },
+    "discount_amount": {
+      "type": "number",
+      "default": 0
+    },
+    "final_amount": {
+      "type": "number",
+      "description": "Amount after discounts"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "queued",
+        "invoiced",
+        "canceled_no_charge",
+        "partially_billed",
+        "credited",
+        "manually_adjusted",
+        "waived"
+      ],
+      "default": "pending"
+    },
+    "billing_trigger": {
+      "type": "string",
+      "description": "What event triggered this charge"
+    },
+    "trigger_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "triggered_by": {
+      "type": "string",
+      "description": "User email or 'system'"
+    },
+    "invoice_id": {
+      "type": "string",
+      "description": "BillingInvoice ID once invoiced"
+    },
+    "cancellation_reason": {
+      "type": "string"
+    },
+    "original_amount": {
+      "type": "number",
+      "description": "Original amount before any adjustment"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_id",
+    "billing_product_id",
+    "unit_price",
+    "final_amount",
+    "status"
+  ]
+}

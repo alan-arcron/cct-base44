@@ -1,0 +1,112 @@
+{
+  "name": "ComplianceDocTemplate",
+  "type": "object",
+  "properties": {
+    "template_code": {
+      "type": "string",
+      "description": "Document code (e.g. FL3, AL-1, AL-2, 6SN)"
+    },
+    "doc_name": {
+      "type": "string",
+      "description": "Document display name"
+    },
+    "state_code": {
+      "type": "string",
+      "description": "State abbreviation (e.g. FL, AL)"
+    },
+    "version": {
+      "type": "number",
+      "default": 1,
+      "description": "Template version number"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether this is the active version"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "URL of the uploaded template file"
+    },
+    "file_name": {
+      "type": "string",
+      "description": "Original uploaded file name"
+    },
+    "placeholders_json": {
+      "type": "string",
+      "description": "JSON array of placeholder objects [{key, label}]"
+    },
+    "uploaded_by": {
+      "type": "string",
+      "description": "Email of user who uploaded"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "applicable_project_types": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "private",
+          "residential",
+          "public",
+          "dot",
+          "federal"
+        ]
+      },
+      "description": "Project types this template applies to. Empty/null = applies to all. Values match project.project_type exactly."
+    },
+    "sold_to_roles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "owner",
+          "gc",
+          "subcontractor",
+          "supplier"
+        ]
+      },
+      "description": "Claimant roles this template is relevant for. Empty/null = applies to all roles."
+    },
+    "is_required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this document is mandatory vs. optional for applicable projects."
+    },
+    "compliance_stage": {
+      "type": "string",
+      "enum": [
+        "pre_work",
+        "active",
+        "closeout",
+        "post_close"
+      ],
+      "description": "Which phase of the project lifecycle this document belongs to."
+    },
+    "display_order": {
+      "type": "number",
+      "description": "Numeric sort order for display within a state/category group. Lower = first."
+    },
+    "times_used": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of times this template has been used to generate a document"
+    },
+    "last_used_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of the last document generation using this template"
+    },
+    "last_used_project": {
+      "type": "string",
+      "description": "Name or identifier of the project where this template was last used (e.g. 'Acme Corp \u2013 LG-0042')"
+    }
+  },
+  "required": [
+    "template_code",
+    "doc_name",
+    "state_code"
+  ]
+}

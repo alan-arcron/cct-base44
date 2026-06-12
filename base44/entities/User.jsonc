@@ -1,0 +1,70 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "user_type": {
+      "type": "string",
+      "enum": [
+        "agency",
+        "client"
+      ],
+      "description": "Top-level user classification. agency = internal staff; client = client org user."
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "master_admin",
+        "admin",
+        "crm",
+        "researcher",
+        "compliance",
+        "client_admin",
+        "client_user"
+      ],
+      "description": "Role within the user's user_type. Agency roles: master_admin, admin, crm, researcher, compliance. Client roles: client_admin, client_user."
+    },
+    "organization_id": {
+      "type": "string",
+      "description": "The organization this user belongs to (agency org or client org \u2014 required for all users)."
+    },
+    "supervisor_id": {
+      "type": "string",
+      "description": "For researcher/compliance: their CRM user's ID. For client_user: their client_admin user's ID. Not required for crm or client_admin."
+    },
+    "assigned_crm_email": {
+      "type": "string",
+      "description": "For researchers: their assigned CRM supervisor email (legacy/display field)."
+    },
+    "assigned_crm_name": {
+      "type": "string",
+      "description": "For researchers: their assigned CRM supervisor display name."
+    },
+    "system_access_enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the user can log in to the system."
+    },
+    "hire_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "termination_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "employment_status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "terminated"
+      ],
+      "default": "active"
+    },
+    "hr_notes": {
+      "type": "string",
+      "description": "JSON array of HR notes."
+    }
+  },
+  "required": []
+}

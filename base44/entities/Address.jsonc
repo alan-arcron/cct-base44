@@ -1,0 +1,68 @@
+{
+  "name": "Address",
+  "type": "object",
+  "properties": {
+    "owner_id": {
+      "type": "string",
+      "description": "ID of the entity this address belongs to"
+    },
+    "owner_type": {
+      "type": "string",
+      "enum": [
+        "project",
+        "party",
+        "organization",
+        "county_recorder",
+        "other"
+      ],
+      "description": "The type of entity that owns this address"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "business",
+        "mailing",
+        "site",
+        "billing",
+        "other"
+      ],
+      "description": "The type of address"
+    },
+    "street": {
+      "type": "string"
+    },
+    "street2": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "zip": {
+      "type": "string"
+    },
+    "county": {
+      "type": "string"
+    },
+    "is_verified": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_primary": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this is the primary address for the owner"
+    }
+  },
+  "required": [
+    "owner_id",
+    "owner_type",
+    "type",
+    "street",
+    "city",
+    "state",
+    "zip"
+  ]
+}

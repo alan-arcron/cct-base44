@@ -1,0 +1,66 @@
+{
+  "name": "InvoiceDeliveryLog",
+  "type": "object",
+  "properties": {
+    "invoice_id": {
+      "type": "string",
+      "description": "BillingInvoice ID"
+    },
+    "organization_id": {
+      "type": "string"
+    },
+    "recipient_email": {
+      "type": "string"
+    },
+    "cc_emails": {
+      "type": "string",
+      "description": "Comma-separated CC emails"
+    },
+    "bcc_emails": {
+      "type": "string",
+      "description": "Comma-separated BCC emails"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "template_id": {
+      "type": "string"
+    },
+    "template_version": {
+      "type": "number"
+    },
+    "invoice_pdf_url": {
+      "type": "string"
+    },
+    "sent_by_email": {
+      "type": "string"
+    },
+    "sent_by_name": {
+      "type": "string"
+    },
+    "delivery_status": {
+      "type": "string",
+      "enum": [
+        "sent",
+        "failed",
+        "pending"
+      ],
+      "default": "sent"
+    },
+    "is_resend": {
+      "type": "boolean",
+      "default": false
+    },
+    "error_details": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "invoice_id",
+    "recipient_email",
+    "subject"
+  ]
+}

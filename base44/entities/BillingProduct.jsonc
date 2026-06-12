@@ -1,0 +1,150 @@
+{
+  "name": "BillingProduct",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Product/service display name"
+    },
+    "code": {
+      "type": "string",
+      "description": "Internal SKU / code (e.g. MAIL-FL3, PREP-LIEN)"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "mailing_documents",
+        "cct_prep_documents",
+        "recording_documents",
+        "foia_research",
+        "compliance_services",
+        "collections_services",
+        "rush_expedite",
+        "custom_services",
+        "admin_fees"
+      ]
+    },
+    "linked_doc_type": {
+      "type": "string",
+      "description": "Document type this product bills for (e.g. preliminary_notice, claim_of_lien). Null for non-document services."
+    },
+    "linked_workflow_type": {
+      "type": "string",
+      "enum": [
+        "service",
+        "recorded",
+        "manual",
+        "request_based"
+      ],
+      "description": "Workflow category determining billing trigger"
+    },
+    "billing_trigger": {
+      "type": "string",
+      "enum": [
+        "queued_for_mailing",
+        "sent_to_prep",
+        "request_submitted",
+        "request_approved",
+        "service_started",
+        "service_completed",
+        "manual_only",
+        "recording_submitted",
+        "recording_complete",
+        "automatic_surcharge"
+      ],
+      "description": "Event that creates the charge"
+    },
+    "default_price": {
+      "type": "number",
+      "description": "Default unit price in dollars"
+    },
+    "unit_type": {
+      "type": "string",
+      "enum": [
+        "per_document",
+        "per_project",
+        "per_request",
+        "per_hour",
+        "flat_fee"
+      ],
+      "default": "per_document"
+    },
+    "invoice_description": {
+      "type": "string",
+      "description": "Default line item description on invoices"
+    },
+    "cancellation_rule": {
+      "type": "string",
+      "enum": [
+        "full_refund",
+        "no_refund",
+        "partial_refund",
+        "admin_review"
+      ],
+      "default": "full_refund"
+    },
+    "partial_cancel_percent": {
+      "type": "number",
+      "description": "Percentage charged if canceled (0-100). Used when cancellation_rule is partial_refund."
+    },
+    "partial_cancel_flat": {
+      "type": "number",
+      "description": "Flat fee charged if canceled. Alternative to percentage."
+    },
+    "auto_trigger_enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this product is automatically triggered by system rules (e.g. deadline proximity surcharges)"
+    },
+    "auto_trigger_type": {
+      "type": "string",
+      "enum": [
+        "deadline_proximity",
+        "amount_threshold",
+        "custom"
+      ],
+      "description": "Type of automatic trigger rule"
+    },
+    "auto_trigger_threshold_days": {
+      "type": "number",
+      "description": "For deadline_proximity: number of days remaining that triggers the surcharge (default 7)"
+    },
+    "auto_trigger_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Workflow actions that activate this auto-trigger (e.g. ['queued_for_mailing', 'sent_to_prep'])"
+    },
+    "require_user_acknowledgment": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether a confirmation popup is required before applying this surcharge"
+    },
+    "acknowledgment_message": {
+      "type": "string",
+      "description": "Custom message for the confirmation popup. Leave blank for system default."
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "is_taxable": {
+      "type": "boolean",
+      "default": false
+    },
+    "sort_order": {
+      "type": "number",
+      "default": 0
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "code",
+    "category",
+    "default_price"
+  ]
+}

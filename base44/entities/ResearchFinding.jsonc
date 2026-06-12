@@ -1,0 +1,56 @@
+{
+  "name": "ResearchFinding",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "organization_id": {
+      "type": "string"
+    },
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "deed",
+        "mortgage",
+        "noc",
+        "lien",
+        "easement",
+        "judgment",
+        "lis_pendens",
+        "cc_rs",
+        "plat",
+        "other"
+      ],
+      "description": "Type of document found"
+    },
+    "document_number": {
+      "type": "string",
+      "description": "Recording/instrument number"
+    },
+    "recording_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "attachment_url": {
+      "type": "string",
+      "description": "Uploaded document file URL"
+    },
+    "attachment_name": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "added_by_email": {
+      "type": "string"
+    },
+    "added_by_name": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_id",
+    "document_type"
+  ]
+}

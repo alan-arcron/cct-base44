@@ -1,0 +1,45 @@
+{
+  "name": "PartyAddress",
+  "type": "object",
+  "properties": {
+    "party_id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "business",
+        "mailing"
+      ]
+    },
+    "street": {
+      "type": "string",
+      "description": "Street Address"
+    },
+    "street2": {
+      "type": "string",
+      "description": "Street Address 2 (suite, unit, etc.)"
+    },
+    "city": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "zip": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string",
+      "default": "US"
+    },
+    "is_primary": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "party_id",
+    "type"
+  ]
+}

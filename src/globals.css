@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* CCT Brand Colors - derived from pitch deck */
+  --cct-navy: #0A1628;
+  --cct-navy-light: #0F1D32;
+  --cct-navy-medium: #162640;
+  --cct-teal: #2DD4BF;
+  --cct-teal-dark: #14B8A6;
+  --cct-teal-light: #5EEAD4;
+  --cct-purple: #7C3AED;
+  --cct-purple-light: #A78BFA;
+  --cct-purple-dark: #6D28D9;
+  --cct-cyan: #22D3EE;
+  
+  /* Semantic tokens */
+  --cct-primary: #2DD4BF;
+  --cct-primary-hover: #14B8A6;
+  --cct-secondary: #7C3AED;
+  --cct-secondary-hover: #6D28D9;
+  --cct-accent: #22D3EE;
+  
+  --cct-bg: #F8FAFC;
+  --cct-bg-dark: #0A1628;
+  --cct-surface: #FFFFFF;
+  --cct-surface-dark: #0F1D32;
+  --cct-surface-elevated: #FFFFFF;
+  
+  --cct-text: #0F172A;
+  --cct-text-secondary: #64748B;
+  --cct-text-muted: #94A3B8;
+  --cct-text-on-dark: #F1F5F9;
+  --cct-text-on-primary: #0A1628;
+  
+  --cct-border: #E2E8F0;
+  --cct-border-dark: #1E3A5F;
+  
+  --cct-success: #10B981;
+  --cct-success-bg: #ECFDF5;
+  --cct-warning: #F59E0B;
+  --cct-warning-bg: #FFFBEB;
+  --cct-danger: #EF4444;
+  --cct-danger-bg: #FEF2F2;
+  --cct-info: #3B82F6;
+  --cct-info-bg: #EFF6FF;
+  
+  /* Sidebar */
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 72px;
+  --topbar-height: 56px;
+}
+
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+  background: var(--cct-bg);
+  color: var(--cct-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cct-text-muted);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cct-text-secondary);
+}
+
+/* Badge variants */
+.badge-success {
+  background: var(--cct-success-bg);
+  color: var(--cct-success);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+.badge-warning {
+  background: var(--cct-warning-bg);
+  color: var(--cct-warning);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+.badge-danger {
+  background: var(--cct-danger-bg);
+  color: var(--cct-danger);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+.badge-info {
+  background: var(--cct-info-bg);
+  color: var(--cct-info);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+.badge-neutral {
+  background: #F1F5F9;
+  color: var(--cct-text-secondary);
+  border: 1px solid var(--cct-border);
+}
+.badge-teal {
+  background: rgba(45, 212, 191, 0.1);
+  color: var(--cct-teal-dark);
+  border: 1px solid rgba(45, 212, 191, 0.2);
+}
+.badge-purple {
+  background: rgba(124, 58, 237, 0.1);
+  color: var(--cct-purple);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+}
+
+/* Card hover effect */
+.cct-card {
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+.cct-card:hover {
+  box-shadow: 0 4px 20px rgba(10, 22, 40, 0.08);
+  transform: translateY(-1px);
+}
+
+/* Stat number formatting */
+.stat-number {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}

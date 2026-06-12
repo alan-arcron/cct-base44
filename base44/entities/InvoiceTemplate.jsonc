@@ -1,0 +1,90 @@
+{
+  "name": "InvoiceTemplate",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Template display name (e.g. Standard CCT Invoice)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Brief description of when/how this template is used"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "detailed",
+        "simplified",
+        "collections",
+        "client_specific",
+        "custom"
+      ],
+      "default": "standard",
+      "description": "Template use-case category"
+    },
+    "version": {
+      "type": "number",
+      "default": 1,
+      "description": "Version number \u2014 incremented on updates"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether this template is available for invoice generation"
+    },
+    "is_default": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this is the system-wide default template"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "URL of the uploaded template file (PDF/image)"
+    },
+    "logo_url": {
+      "type": "string",
+      "description": "Optional company logo URL for this template"
+    },
+    "layout_config_json": {
+      "type": "string",
+      "description": "JSON string storing field mapping and layout configuration"
+    },
+    "payment_instructions": {
+      "type": "string",
+      "description": "Default payment instructions text for this template"
+    },
+    "payment_terms_text": {
+      "type": "string",
+      "description": "Default payment terms text for this template"
+    },
+    "remittance_info": {
+      "type": "string",
+      "description": "Bank/remittance details for this template"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "Company name shown on invoices using this template"
+    },
+    "company_address": {
+      "type": "string",
+      "description": "Company address shown on invoices"
+    },
+    "company_phone": {
+      "type": "string"
+    },
+    "company_email": {
+      "type": "string"
+    },
+    "uploaded_by": {
+      "type": "string",
+      "description": "Email of the user who uploaded this template"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

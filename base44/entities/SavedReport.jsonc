@@ -1,0 +1,67 @@
+{
+  "name": "SavedReport",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "executive",
+        "operations",
+        "compliance",
+        "collections",
+        "accounting",
+        "client",
+        "project",
+        "team",
+        "audit",
+        "exception",
+        "custom"
+      ]
+    },
+    "report_type": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "custom",
+        "dashboard"
+      ]
+    },
+    "config_json": {
+      "type": "string",
+      "description": "JSON string of report configuration including fields, filters, sorts, grouping"
+    },
+    "is_shared": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_favorite": {
+      "type": "boolean",
+      "default": false
+    },
+    "schedule_json": {
+      "type": "string",
+      "description": "JSON string of schedule config if report is scheduled"
+    },
+    "last_run_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "run_count": {
+      "type": "number",
+      "default": 0
+    },
+    "organization_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "report_type"
+  ]
+}

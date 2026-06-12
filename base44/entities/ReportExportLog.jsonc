@@ -1,0 +1,52 @@
+{
+  "name": "ReportExportLog",
+  "type": "object",
+  "properties": {
+    "report_name": {
+      "type": "string"
+    },
+    "report_type": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "custom",
+        "dashboard",
+        "query"
+      ]
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "csv",
+        "pdf",
+        "view"
+      ]
+    },
+    "filters_json": {
+      "type": "string",
+      "description": "JSON string of filters used"
+    },
+    "row_count": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "failed",
+        "in_progress"
+      ],
+      "default": "completed"
+    },
+    "file_url": {
+      "type": "string"
+    },
+    "organization_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "report_name",
+    "report_type"
+  ]
+}

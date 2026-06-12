@@ -1,0 +1,64 @@
+{
+  "name": "BillingAuditLog",
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "charge_created",
+        "charge_canceled",
+        "charge_adjusted",
+        "charge_waived",
+        "charge_credited",
+        "partial_billing_applied",
+        "pricing_changed",
+        "client_settings_changed",
+        "invoice_generated",
+        "invoice_edited",
+        "invoice_finalized",
+        "invoice_sent",
+        "invoice_paid",
+        "invoice_voided",
+        "invoice_credited",
+        "manual_charge_added",
+        "product_created",
+        "product_updated",
+        "discount_applied",
+        "override_applied"
+      ]
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "organization_id": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "charge_id": {
+      "type": "string"
+    },
+    "invoice_id": {
+      "type": "string"
+    },
+    "product_id": {
+      "type": "string"
+    },
+    "old_value": {
+      "type": "string"
+    },
+    "new_value": {
+      "type": "string"
+    },
+    "details": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "action"
+  ]
+}

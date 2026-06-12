@@ -1,0 +1,97 @@
+{
+  "name": "ClientBillingSettings",
+  "type": "object",
+  "properties": {
+    "organization_id": {
+      "type": "string",
+      "description": "Client organization ID (one per client)"
+    },
+    "billing_cadence": {
+      "type": "string",
+      "enum": [
+        "24_hours",
+        "7_days",
+        "14_days",
+        "30_days",
+        "manual",
+        "custom"
+      ],
+      "default": "24_hours"
+    },
+    "custom_cadence_days": {
+      "type": "number",
+      "description": "Custom interval in days (used when cadence is 'custom')"
+    },
+    "discount_percent": {
+      "type": "number",
+      "default": 0,
+      "description": "Overall client discount percentage (0-100)"
+    },
+    "discount_flat": {
+      "type": "number",
+      "default": 0,
+      "description": "Overall flat discount per invoice"
+    },
+    "payment_terms": {
+      "type": "string",
+      "enum": [
+        "net_15",
+        "net_30",
+        "net_45",
+        "net_60",
+        "due_on_receipt",
+        "custom"
+      ],
+      "default": "net_30"
+    },
+    "custom_payment_terms": {
+      "type": "string"
+    },
+    "billing_contact_name": {
+      "type": "string"
+    },
+    "billing_contact_email": {
+      "type": "string"
+    },
+    "billing_notes": {
+      "type": "string"
+    },
+    "internal_notes": {
+      "type": "string"
+    },
+    "tax_exempt": {
+      "type": "boolean",
+      "default": false
+    },
+    "exempt_product_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "BillingProduct IDs this client is exempt from"
+    },
+    "price_overrides_json": {
+      "type": "string",
+      "description": "JSON string: { billingProductId: overridePrice, ... }"
+    },
+    "default_template_id": {
+      "type": "string",
+      "description": "Client-specific default InvoiceTemplate ID. Overrides system default."
+    },
+    "billing_start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_invoice_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "organization_id"
+  ]
+}

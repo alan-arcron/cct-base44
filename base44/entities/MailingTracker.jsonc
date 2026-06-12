@@ -1,0 +1,99 @@
+{
+  "name": "MailingTracker",
+  "type": "object",
+  "properties": {
+    "document_id": {
+      "type": "string",
+      "description": "Document entity ID"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "organization_id": {
+      "type": "string"
+    },
+    "tracking_number": {
+      "type": "string",
+      "description": "USPS/FedEx/UPS tracking number"
+    },
+    "carrier": {
+      "type": "string",
+      "enum": [
+        "USPS",
+        "FedEx",
+        "UPS",
+        "DHL",
+        "other"
+      ],
+      "default": "USPS"
+    },
+    "easypost_tracker_id": {
+      "type": "string",
+      "description": "EasyPost tracker ID for API lookups"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pre_transit",
+        "in_transit",
+        "out_for_delivery",
+        "delivered",
+        "return_to_sender",
+        "failure",
+        "cancelled",
+        "error",
+        "unknown"
+      ],
+      "default": "unknown"
+    },
+    "status_detail": {
+      "type": "string",
+      "description": "Detailed status message from carrier"
+    },
+    "est_delivery_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "delivered_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_event_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_event_location": {
+      "type": "string"
+    },
+    "return_notified": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the project owner was notified of returned mail"
+    },
+    "events_json": {
+      "type": "string",
+      "description": "JSON array of tracking events from EasyPost"
+    },
+    "recipient_name": {
+      "type": "string"
+    },
+    "recipient_address": {
+      "type": "string"
+    },
+    "mailed_by": {
+      "type": "string"
+    },
+    "mailed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "document_id",
+    "tracking_number",
+    "carrier"
+  ]
+}

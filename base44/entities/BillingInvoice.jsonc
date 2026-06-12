@@ -1,0 +1,107 @@
+{
+  "name": "BillingInvoice",
+  "type": "object",
+  "properties": {
+    "invoice_number": {
+      "type": "string",
+      "description": "Sequential invoice number (e.g. INV-2026-0001)"
+    },
+    "organization_id": {
+      "type": "string",
+      "description": "Client organization ID"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "queued",
+        "finalized",
+        "sent",
+        "paid",
+        "partially_paid",
+        "overdue",
+        "void",
+        "credited"
+      ],
+      "default": "draft"
+    },
+    "template_id": {
+      "type": "string",
+      "description": "InvoiceTemplate ID used to generate this invoice"
+    },
+    "template_version": {
+      "type": "number",
+      "description": "Snapshot of template version at time of generation"
+    },
+    "period_start": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Billing period start"
+    },
+    "period_end": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Billing period end"
+    },
+    "subtotal": {
+      "type": "number",
+      "default": 0
+    },
+    "discount_total": {
+      "type": "number",
+      "default": 0
+    },
+    "tax_total": {
+      "type": "number",
+      "default": 0
+    },
+    "total": {
+      "type": "number",
+      "default": 0
+    },
+    "amount_paid": {
+      "type": "number",
+      "default": 0
+    },
+    "balance_due": {
+      "type": "number",
+      "default": 0
+    },
+    "line_item_count": {
+      "type": "number",
+      "default": 0
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "sent_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "paid_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payment_terms": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "internal_notes": {
+      "type": "string"
+    },
+    "finalized_by": {
+      "type": "string"
+    },
+    "finalized_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "organization_id",
+    "status"
+  ]
+}
